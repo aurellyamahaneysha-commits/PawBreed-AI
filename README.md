@@ -60,17 +60,27 @@ Model Transfer Learning yang menggunakan bobot pretrained ImageNet sebagai dasar
 
 ## 📊 Hasil Evaluasi Model
 
-Pengujian dilakukan menggunakan 273 gambar pada test dataset.
+Evaluasi dilakukan menggunakan 273 gambar pada test dataset yang terdiri dari 14 kelas ras kucing. Metrik evaluasi meliputi accuracy, loss, precision, recall, dan F1-score.
 
-| Model | Test Accuracy | Test Loss |
-|---|---:|---:|
-| CNN | 43,96% | 1,6495 |
-| CNN Improved | 61,90% | 1,1849 |
-| MobileNetV2 | 81,68% | 0,6253 |
+### Perbandingan Hasil Evaluasi
 
-MobileNetV2 memperoleh akurasi tertinggi sebesar 81,68%, diikuti CNN Improved sebesar 61,90% dan CNN sebesar 43,96%.
+| Model | Test Accuracy | Test Loss | Macro Precision | Macro Recall | Macro F1-score | Weighted F1-score |
+|---|---:|---:|---:|---:|---:|---:|
+| CNN | 43,96% | 1,6495 | 40% | 40% | 38% | 41% |
+| CNN Improved | 61,90% | 1,1849 | 61,23% | 58,13% | 58,13% | 60,76% |
+| MobileNetV2 | **81,68%** | **0,6253** | **81%** | **81%** | **80%** | **82%** |
 
-Hasil ini menunjukkan bahwa pendekatan Transfer Learning MobileNetV2 memberikan performa terbaik pada eksperimen ini.
+### Analisis Hasil
+
+Berdasarkan hasil pengujian, MobileNetV2 memperoleh performa terbaik dengan test accuracy sebesar 81,68% dan macro F1-score sebesar 80%.
+
+CNN Improved menunjukkan peningkatan dibandingkan CNN dasar melalui pengembangan arsitektur yang menggunakan Batch Normalization dan beberapa convolution block.
+
+Hasil ini menunjukkan bahwa Transfer Learning menggunakan MobileNetV2 memberikan performa klasifikasi paling baik pada eksperimen ini.
+
+### Visualisasi Evaluasi
+
+Evaluasi model juga divisualisasikan menggunakan grafik training dan validation serta confusion matrix untuk melihat performa klasifikasi pada masing-masing kelas.
 
 ## 💻 Teknologi yang Digunakan
 
