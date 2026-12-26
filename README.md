@@ -78,6 +78,8 @@ CNN Improved menunjukkan peningkatan dibandingkan CNN dasar melalui pengembangan
 
 Hasil ini menunjukkan bahwa Transfer Learning menggunakan MobileNetV2 memberikan performa klasifikasi paling baik pada eksperimen ini.
 
+Meskipun MobileNetV2 memperoleh akurasi tertinggi, model masih dapat melakukan kesalahan klasifikasi pada beberapa gambar. Hal ini dapat dipengaruhi oleh kemiripan karakteristik visual antar ras kucing, variasi pencahayaan, sudut pengambilan gambar, serta jumlah data pada masing-masing kelas. Nilai confidence merupakan tingkat keyakinan prediksi model dan bukan jaminan bahwa hasil klasifikasi benar.
+
 ### Visualisasi Evaluasi
 
 Evaluasi model juga divisualisasikan menggunakan grafik training dan validation serta confusion matrix untuk melihat performa klasifikasi pada masing-masing kelas.
