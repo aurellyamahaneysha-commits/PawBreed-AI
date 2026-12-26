@@ -1,0 +1,14 @@
+cat - abyssinian
+cat - american shorthair
+cat - bengal
+cat - birman
+cat - bombay
+cat - british shorthair
+cat - egyptian mau
+cat - maine coon
+cat - persian
+cat - ragdoll
+cat - russian blue
+cat - scottishfold
+cat - siamese
+cat - sphynx

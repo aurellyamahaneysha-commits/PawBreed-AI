@@ -13,7 +13,7 @@ from PIL import Image
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 CNN_MODEL_PATH = (
-    BASE_DIR / "models" / "cnn" / "cnn_final.keras"
+    BASE_DIR / "models" / "cnn" / "cnn_best.keras"
 )
 
 MOBILENET_MODEL_PATH = (
@@ -102,6 +102,9 @@ def preprocess_image(uploaded_file, model_choice):
         image_array = tf.keras.applications.mobilenet_v2.preprocess_input(
             image_array
         )
+
+    else:
+        raise ValueError("Pilihan model tidak dikenal.")
 
     return image_array
 

@@ -19,6 +19,8 @@ SRC_DIR = BASE_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from model_utils import load_selected_model, predict_image
+
 
 # ==========================================
 # 2. DESAIN TAMPILAN
@@ -42,9 +44,18 @@ st.markdown("""
 }
 
 .result-box {
-    padding: 20px;
-    border-radius: 12px;
+    padding: 22px;
+    border-radius: 15px;
     background-color: #e8f1ff;
+}
+
+div.stButton > button {
+    background-color: #52699d;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 25px;
+    font-weight: bold;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -74,12 +85,17 @@ st.divider()
 st.markdown("""
 ### Selamat Datang di PawBreed AI!
 
-Aplikasi ini menggunakan teknologi Deep Learning
-untuk mengenali ras kucing berdasarkan gambar.
+PawBreed AI merupakan aplikasi klasifikasi ras kucing
+menggunakan teknologi Deep Learning.
 
-Unggah gambar kucing dan pilih model AI
-untuk mendapatkan hasil klasifikasi.
+Unggah gambar kucing, pilih model AI, dan dapatkan
+hasil prediksi ras kucing secara otomatis.
 """)
+
+st.info(
+    "Aplikasi mendukung 14 kategori ras kucing "
+    "dengan dua pilihan model: CNN dan MobileNetV2."
+)
 
 
 # ==========================================
@@ -106,7 +122,7 @@ with col2:
 
 
 # ==========================================
-# 6. MENAMPILKAN GAMBAR
+# 6. PROSES PREDIKSI
 # ==========================================
 
 if uploaded_file is not None:
@@ -123,16 +139,57 @@ if uploaded_file is not None:
         )
 
     with col2:
-        st.subheader("Hasil Klasifikasi")
+        st.subheader("🔍 Hasil Klasifikasi")
 
-        st.info(
-            f"Model pilihan: {model_choice}"
-        )
+        if st.button("Mulai Prediksi", use_container_width=True):
 
-        st.warning(
-            "Model akan diintegrasikan setelah "
-            "proses training dan evaluasi selesai."
-        )
+            try:
+                with st.spinner(
+                    f"Memuat model {model_choice} dan melakukan prediksi..."
+                ):
+
+                    model, class_names = load_selected_model(
+                        model_choice
+                    )
+
+                    predicted_class, confidence = predict_image(
+                        model,
+                        uploaded_file,
+                        class_names,
+                        model_choice
+                    )
+
+                st.success("Prediksi berhasil!")
+
+                st.markdown(
+                    f"""
+                    <div class="result-box">
+                        <h3>🐱 Predicted Cat Breed</h3>
+                        <h2>{predicted_class}</h2>
+                        <h3>Confidence: {confidence * 100:.2f}%</h3>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                st.progress(
+                    min(max(confidence, 0.0), 1.0)
+                )
+
+                st.caption(
+                    f"Model yang digunakan: {model_choice}"
+                )
+
+            except Exception as error:
+                st.error(
+                    f"Terjadi kesalahan saat prediksi: {error}"
+                )
+
+else:
+    st.warning(
+        "Silakan unggah gambar kucing terlebih dahulu "
+        "untuk memulai klasifikasi."
+    )
 
 
 # ==========================================
