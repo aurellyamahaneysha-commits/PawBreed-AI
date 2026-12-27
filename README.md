@@ -84,6 +84,17 @@ Meskipun MobileNetV2 memperoleh akurasi tertinggi, model masih dapat melakukan k
 
 Evaluasi model juga divisualisasikan menggunakan grafik training dan validation serta confusion matrix untuk melihat performa klasifikasi pada masing-masing kelas.
 
+#### CNN
+![CNN Confusion Matrix](models/cnn/confusion_matrix_cnn.png)
+
+#### CNN Improved
+![CNN Improved Training History](models/cnn_improved/training_history_cnn_improved.png)
+
+![CNN Improved Confusion Matrix](models/cnn_improved/confusion_matrix_cnn_improved.png)
+
+#### MobileNetV2
+![MobileNetV2 Training History](models/mobilenetv2/mobilenetv2_training_graph.png)
+
 ## 💻 Teknologi yang Digunakan
 
 - Python
