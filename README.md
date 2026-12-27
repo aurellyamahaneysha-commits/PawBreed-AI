@@ -95,6 +95,8 @@ Evaluasi model juga divisualisasikan menggunakan grafik training dan validation 
 #### MobileNetV2
 ![MobileNetV2 Training History](models/mobilenetv2/mobilenetv2_training_graph.png)
 
+![MobileNetV2 Confusion Matrix](models/mobilenetv2/confusion_matrix_mobilenetv2.png)
+
 ## 💻 Teknologi yang Digunakan
 
 - Python
